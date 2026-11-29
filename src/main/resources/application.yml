@@ -2,20 +2,19 @@ spring:
   application:
     name: teamparo-backend
   datasource:
-    # DEV: H2 em memória. Em produção, troque por PostgreSQL:
-    #   url: jdbc:postgresql://localhost:5432/teamparo
-    #   username/senha via variáveis de ambiente.
-    url: jdbc:h2:mem:teamparo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password: ""
+    # PostgreSQL. Conexão por variáveis de ambiente (veja docker-compose.yml para subir local).
+    url: ${TEAMPARO_DB_URL:jdbc:postgresql://localhost:5432/teamparo}
+    username: ${TEAMPARO_DB_USERNAME:teamparo}
+    password: ${TEAMPARO_DB_PASSWORD:teamparo}
   jpa:
     hibernate:
-      ddl-auto: update
+      # DEV: 'update' cria/ajusta o schema automaticamente.
+      # PRODUÇÃO: use 'validate' + migrações versionadas (Flyway/Liquibase).
+      ddl-auto: ${TEAMPARO_DB_DDL:update}
     open-in-view: false
-  h2:
-    console:
-      enabled: false   # mantenha desligado (superfície de ataque)
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
 
 server:
   port: 8080
