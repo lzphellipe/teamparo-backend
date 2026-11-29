@@ -8,20 +8,30 @@ Implementa o contrato descrito no `SECURITY.md` do front-end.
 
 ## Rodar
 
+Persistência em **PostgreSQL** (famílias, voluntários, eventos e doações). Suba o
+banco e a API:
+
 ```bash
+docker compose up -d        # sobe o PostgreSQL (localhost:5432/teamparo)
 ./mvnw spring-boot:run      # ou: mvn spring-boot:run
 # API em http://localhost:8080
 ```
 
-Banco **H2 em memória** no perfil padrão (sem instalação). Para produção, troque
-para PostgreSQL em `application.yml` e use variáveis de ambiente para segredos.
+Sem Docker? Use um PostgreSQL já instalado e crie o banco/usuário `teamparo`,
+ou aponte a conexão pelas variáveis abaixo. No primeiro boot, o `ddl-auto: update`
+cria as tabelas e o seed insere o admin e os dados de exemplo.
 
-### Variáveis de ambiente (produção)
+Os **testes** (`mvn test`) usam H2 em memória (test-scope) para rodarem sem Postgres.
 
-| Variável | Para quê |
-|---|---|
-| `TEAMPARO_SECURITY_JWT_SECRET` | Segredo do JWT (≥ 32 bytes, Base64). **Obrigatório.** |
-| `TEAMPARO_ADMIN_USERNAME` / `TEAMPARO_ADMIN_PASSWORD` | Usuário admin semeado no primeiro boot. |
+### Variáveis de ambiente
+
+| Variável | Para quê | Padrão (dev) |
+|---|---|---|
+| `TEAMPARO_DB_URL` | URL JDBC do PostgreSQL | `jdbc:postgresql://localhost:5432/teamparo` |
+| `TEAMPARO_DB_USERNAME` / `TEAMPARO_DB_PASSWORD` | Credenciais do banco | `teamparo` / `teamparo` |
+| `TEAMPARO_DB_DDL` | Estratégia do schema | `update` (use `validate` + Flyway em prod) |
+| `TEAMPARO_SECURITY_JWT_SECRET` | Segredo do JWT (≥ 32 bytes, Base64). **Obrigatório em prod.** | chave de dev |
+| `TEAMPARO_ADMIN_USERNAME` / `TEAMPARO_ADMIN_PASSWORD` | Usuário admin semeado no primeiro boot. | `admin` / `teamparo@2026` |
 
 > Em dev, o admin padrão é `admin` / `teamparo@2026` (um aviso é logado no boot).
 > Troque em produção.

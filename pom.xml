@@ -59,11 +59,18 @@
       <scope>runtime</scope>
     </dependency>
 
-    <!-- Banco: H2 em memória para dev; troque por PostgreSQL em produção -->
+    <!-- Banco: PostgreSQL (dev e produção) -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
+    <!-- H2 apenas para o teste de contexto, para o build rodar sem Postgres/Docker -->
     <dependency>
       <groupId>com.h2database</groupId>
       <artifactId>h2</artifactId>
-      <scope>runtime</scope>
+      <scope>test</scope>
     </dependency>
 
     <dependency>

@@ -1,0 +1,23 @@
+# Sobe um PostgreSQL local para o backend da TEAMPARO.
+#   docker compose up -d
+# A API (application.yml) já aponta para localhost:5432/teamparo por padrão.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: teamparo-db
+    environment:
+      POSTGRES_DB: teamparo
+      POSTGRES_USER: teamparo
+      POSTGRES_PASSWORD: teamparo
+    ports:
+      - "5432:5432"
+    volumes:
+      - teamparo_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U teamparo -d teamparo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  teamparo_pg:
