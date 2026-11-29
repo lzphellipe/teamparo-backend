@@ -1,4 +1,4 @@
-# TEAMPARO — Backend (API)
+# TEAMPARO — Backend 
 
 API em **Spring Boot 3 / Java 21** para o site da TEAMPARO: autenticação do admin
 (JWT + BCrypt) e os dados institucionais (eventos, doações, voluntários, dashboard)
