@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: teamparo-backend
+  datasource:
+    # DEV: H2 em memória. Em produção, troque por PostgreSQL:
+    #   url: jdbc:postgresql://localhost:5432/teamparo
+    #   username/senha via variáveis de ambiente.
+    url: jdbc:h2:mem:teamparo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false   # mantenha desligado (superfície de ataque)
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+teamparo:
+  # Origens permitidas no CORS (o front Angular), separadas por vírgula.
+  cors:
+    allowed-origins: ${TEAMPARO_CORS_ORIGINS:http://localhost:4200,https://www.teamparo.org.br}
+  security:
+    jwt:
+      # ⚠️ Em produção, defina por variável de ambiente (TEAMPARO_SECURITY_JWT_SECRET),
+      # com pelo menos 32 bytes. Esta chave de dev NÃO deve ir para produção.
+      secret: ${TEAMPARO_SECURITY_JWT_SECRET:ZGV2LW9ubHktdGVhbXBhcm8tc2VjcmV0LWNoYW5nZS1tZS0zMmJ5dGVz}
+      expiration-minutes: 60
+    login:
+      max-attempts: 5
+      lock-minutes: 15
+  # Usuário admin inicial (semeado no boot). Troque a senha por variável de ambiente.
+  admin:
+    username: ${TEAMPARO_ADMIN_USERNAME:admin}
+    password: ${TEAMPARO_ADMIN_PASSWORD:teamparo@2026}
+
+logging:
+  level:
+    org.springframework.security: INFO
